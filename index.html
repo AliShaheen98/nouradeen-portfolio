@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouradeen — Motion Graphic Designer</title>
+  <meta name="description" content="Award-winning Motion Graphic Designer crafting cinematic visual experiences. Available for freelance projects worldwide.">
+  <meta property="og:title"       content="Nouradeen — Motion Graphic Designer">
+  <meta property="og:description" content="Cinematic visual experiences crafted with precision and passion.">
+  <meta property="og:type"        content="website">
+  <meta name="twitter:card"       content="summary_large_image">
+
+  <!-- Stylesheets (order matters) -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+
+  <!-- ══ Custom Cursor ══ -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════ -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <a href="#" class="navbar__logo" aria-label="Nouradeen Home">
+        <span id="logo-nav"></span>
+      </a>
+      <div class="navbar__links">
+        <a href="#about"    class="navbar__link">About</a>
+        <a href="#services" class="navbar__link">Services</a>
+        <a href="#projects" class="navbar__link">Projects</a>
+        <a href="#contact"  class="navbar__link">Contact</a>
+      </div>
+      <button class="btn btn-primary"
+        onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+        Project
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ════════════════════════════════════
+         HERO
+    ════════════════════════════════════ -->
+    <section id="hero" class="hero" aria-label="Hero section">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="hero__gradient" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+
+        <!-- Left: Text -->
+        <div class="hero__left">
+          <div class="available-pill">
+            <span class="available-pill__dot" aria-hidden="true"></span>
+            <span id="hero-badge">Available for Projects</span>
+          </div>
+
+          <h1 class="hero__heading">
+            Hey, I'm
+            <span class="hero__heading-name" id="hero-name">Nouradeen</span>
+          </h1>
+
+          <p class="hero__role" id="hero-role">Motion Graphic Designer</p>
+
+          <p class="hero__desc" id="hero-desc">
+            Crafting cinematic visual identities and motion experiences that push creative
+            boundaries — from bold brand films to immersive 3D campaigns built to be unforgettable.
+          </p>
+
+          <div class="hero__buttons">
+            <button id="hero-btn-primary" class="btn btn-primary"
+              onclick="document.querySelector('#projects').scrollIntoView({behavior:'smooth'})">
+              View My Work
+            </button>
+            <button id="hero-btn-secondary" class="btn btn-outline"
+              onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+              Let's Collaborate
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Circle + Video Card + Chips -->
+        <div class="hero__right">
+
+          <!-- Floating video card -->
+          <div class="hero__video-card" id="hero-video-card" role="button"
+            aria-label="Watch featured project video" tabindex="0">
+            <div class="hero__video-card-bg" aria-hidden="true"></div>
+            <div class="hero__video-play-btn" aria-hidden="true">&#9654;</div>
+          </div>
+
+          <!-- Rotating circle -->
+          <div class="hero__circle" aria-hidden="true">
+            <div class="hero__circle-spin">
+              <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <path id="hero-circle-path"
+                    d="M 190,190 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+                </defs>
+                <text fill="rgba(255,255,255,0.32)" font-size="11.5"
+                  font-family="Outfit,sans-serif" font-weight="500" letter-spacing="7">
+                  <textPath href="#hero-circle-path">
+                    CREATIVE MOTION GRAPHIC - CREATIVE MOTION GRAPHIC -
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+
+            <div class="hero__circle-art" id="hero-circle-art"></div>
+
+            <div class="hero__circle-badge">
+              <span class="hero__circle-badge-text" id="hero-grade">A+</span>
+            </div>
+          </div>
+
+          <!-- Chips beside circle -->
+          <div class="hero__chips" aria-hidden="true">
+            <span class="chip">Motion Design</span>
+            <span class="chip">Branding</span>
+            <span class="chip">VFX</span>
+          </div>
+
+        </div><!-- /hero__right -->
+      </div><!-- /hero__inner -->
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-indicator__line"></div>
+        <span class="scroll-indicator__text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         ABOUT
+    ════════════════════════════════════ -->
+    <section id="about" class="section" aria-label="About section">
+      <div class="grid-bg" style="opacity:.4" aria-hidden="true"></div>
+      <div class="section__inner">
+        <div class="about__grid">
+
+          <!-- Visual: circle -->
+          <div class="about__visual reveal">
+            <div class="about__circle" aria-hidden="true">
+              <div class="about__circle-spin">
+                <svg viewBox="0 0 290 290" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <path id="about-circle-path"
+                      d="M 145,145 m -123,0 a 123,123 0 1,1 246,0 a 123,123 0 1,1 -246,0"/>
+                  </defs>
+                  <text fill="rgba(255,255,255,0.28)" font-size="10.5"
+                    font-family="Outfit,sans-serif" font-weight="500" letter-spacing="6">
+                    <textPath href="#about-circle-path">
+                      CREATIVE MOTION GRAPHIC - CREATIVE MOTION GRAPHIC -
+                    </textPath>
+                  </text>
+                </svg>
+              </div>
+              <div class="about__circle-art" id="about-circle-art"></div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="about__content reveal reveal-delay-1">
+            <div class="section-label">
+              <span class="section-label__dot"></span>
+              About Nouradeen
+            </div>
+
+            <h2 class="section-title" id="about-title">
+              We're <span class="section-title--accent">expert brand builders</span>,
+              crafting innovative solutions
+            </h2>
+
+            <p class="section-sub" id="about-desc">
+              Grow brands through bold and strategic creative, focused on searching new ways
+              to showcase user content on digital support and envisioning the future arts.
+            </p>
+
+            <a href="#contact" class="btn btn-primary" style="margin-top:24px;display:inline-flex">
+              About Nouradeen &#8594;
+            </a>
+
+            <div class="about__stats" id="about-stats">
+              <!-- Rendered by AboutWidget -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SERVICES
+    ════════════════════════════════════ -->
+    <section id="services" class="section" aria-label="Services section">
+      <div class="section__inner">
+        <div class="services__header">
+          <div class="section-label" style="display:inline-flex">
+            <span class="section-label__dot"></span>
+            Featured Services
+          </div>
+          <h2 class="section-title">Our <span class="section-title--accent">Services</span></h2>
+          <p class="section-sub">
+            Grow brands through bold and strategic creative, focused on searching new ways
+            to showcase user content on digital support and envisioning the future arts.
+          </p>
+        </div>
+
+        <div class="services__grid" id="services-grid">
+          <!-- Rendered by ServicesWidget -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         PROJECTS
+    ════════════════════════════════════ -->
+    <section id="projects" class="section" aria-label="Projects section">
+      <div class="section__inner">
+        <div class="projects__header">
+          <div class="section-label" style="display:inline-flex">
+            <span class="section-label__dot"></span>
+            Portfolio
+          </div>
+          <h2 class="section-title">My <span class="section-title--accent">Projects</span></h2>
+          <p class="section-sub">
+            Grow brands through bold and strategic creative, focused on searching new ways to
+          </p>
+        </div>
+
+        <div class="projects__filters" id="projects-filters" role="group"
+          aria-label="Project category filters">
+          <!-- Rendered by ProjectsWidget -->
+        </div>
+
+        <div class="projects__grid" id="projects-grid" role="list">
+          <!-- Rendered by ProjectsWidget -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         PARTNERS
+    ════════════════════════════════════ -->
+    <section id="partners" class="partners" aria-label="Partners section">
+      <div class="partners__inner">
+        <div>
+          <h2 class="section-title" style="font-size:clamp(22px,2.2vw,30px)">
+            My <span class="section-title--accent">Partners</span>
+          </h2>
+          <p class="partners__desc">
+            Grow brands through bold and strategic creative, focused on searching new ways to
+          </p>
+        </div>
+        <div class="partners__grid" id="partners-grid">
+          <!-- Rendered by PartnersWidget -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         CONTACT
+    ════════════════════════════════════ -->
+    <section id="contact" class="section" aria-label="Contact section">
+      <div class="section__inner">
+
+        <div class="contact__header">
+          <div class="section-label" style="display:inline-flex">
+            <span class="section-label__dot"></span>
+            Get In Touch
+          </div>
+          <h2 class="section-title">Let's <span class="section-title--accent">Work Together</span></h2>
+          <p class="section-sub">Have a project in mind? Let's create something extraordinary.</p>
+        </div>
+
+        <div class="contact__grid">
+
+          <!-- Form -->
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="c-name">Your Name</label>
+                <input type="text" id="c-name" class="form-input"
+                  placeholder="John Doe" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-email">Email</label>
+                <input type="email" id="c-email" class="form-input"
+                  placeholder="john@company.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Subject</label>
+              <input type="text" id="c-subject" class="form-input"
+                placeholder="Motion Graphics Project">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-message">Message</label>
+              <textarea id="c-message" class="form-input"
+                placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:fit-content">
+              Send Message &#8594;
+            </button>
+          </form>
+
+          <!-- Info -->
+          <div class="contact__info">
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">&#128231;</div>
+              <div>
+                <div class="contact-info-item__label">Email</div>
+                <div class="contact-info-item__value" id="contact-email">hello@nouradeen.com</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">&#128241;</div>
+              <div>
+                <div class="contact-info-item__label">Phone / WhatsApp</div>
+                <div class="contact-info-item__value" id="contact-phone">+970 599 000 000</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">&#128205;</div>
+              <div>
+                <div class="contact-info-item__label">Location</div>
+                <div class="contact-info-item__value" id="contact-location">Palestine · Available Worldwide</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">&#9200;</div>
+              <div>
+                <div class="contact-info-item__label">Response Time</div>
+                <div class="contact-info-item__value">Within 24 hours</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__grid">
+      <div>
+        <span id="logo-footer"></span>
+        <p class="footer__desc">
+          Motion Graphic Designer crafting unforgettable visual experiences.
+          Based in Palestine, available worldwide.
+        </p>
+        <div class="footer__social" aria-label="Social media links">
+          <a href="#" class="footer__social-btn" aria-label="Behance">B</a>
+          <a href="#" class="footer__social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social-btn" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="footer__social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram">ig</a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter">tw</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigation</div>
+        <a href="#about"    class="footer__link">About</a>
+        <a href="#services" class="footer__link">Services</a>
+        <a href="#projects" class="footer__link">Projects</a>
+        <a href="#contact"  class="footer__link">Contact</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Services</div>
+        <a href="#" class="footer__link">Motion Graphics</a>
+        <a href="#" class="footer__link">Branding</a>
+        <a href="#" class="footer__link">Social Media Design</a>
+        <a href="#" class="footer__link">Video Editing</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <a href="#" class="footer__link" id="footer-email">hello@nouradeen.com</a>
+        <a href="#" class="footer__link" id="footer-phone">+970 599 000 000</a>
+        <a href="#" class="footer__link" id="footer-location">Palestine</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span id="footer-copyright">© 2025 Lift Media. All rights reserved</span>
+      <span>Designed for the creative community</span>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════
+       VIDEO MODAL
+  ════════════════════════════════════ -->
+  <div id="video-modal" class="video-modal" role="dialog"
+    aria-modal="true" aria-labelledby="modal-title">
+    <div class="video-modal__box">
+      <div class="video-modal__header">
+        <span class="video-modal__title" id="modal-title">Project Preview</span>
+        <button class="video-modal__close" id="modal-close" aria-label="Close modal">&#x2715;</button>
+      </div>
+      <div class="video-modal__screen">
+        <div class="video-modal__emoji" id="modal-emoji" aria-hidden="true">&#127916;</div>
+        <div class="video-modal__play-btn" aria-hidden="true">&#9654;</div>
+        <div class="video-modal__url" id="modal-url">Add video URL via Admin Panel</div>
+      </div>
+      <div class="video-modal__footer">
+        <span class="video-tag" id="modal-category">Category</span>
+        <span class="video-tag" id="modal-year">Year</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (data first, then renderer) -->
+  <script src="assets/js/cms-data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

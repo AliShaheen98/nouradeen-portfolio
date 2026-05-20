@@ -1,0 +1,127 @@
+/* ============================================================
+   TOKENS.CSS — Design System Variables & Reset
+   Nouradeen Portfolio · Lift Media
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Color Palette ── */
+:root {
+  --red:         #ED153F;
+  --red-2:       #c9102f;
+  --red-glow:    rgba(237, 21, 63, 0.18);
+  --red-faint:   rgba(237, 21, 63, 0.08);
+
+  --bg:          #1c1c20;
+  --bg-2:        #222226;
+  --bg-3:        #2a2a2f;
+  --bg-4:        #323237;
+
+  --text:        #f0f0f2;
+  --text-2:      #888892;
+  --text-3:      #4a4a55;
+
+  --border:      rgba(255, 255, 255, 0.06);
+  --border-2:    rgba(255, 255, 255, 0.11);
+  --border-3:    rgba(255, 255, 255, 0.18);
+
+  /* ── Typography ── */
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* ── Spacing Scale ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 56px;
+  --space-3xl: 96px;
+
+  /* ── Radius ── */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --radius-pill: 100px;
+
+  /* ── Transitions ── */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:   cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast:  0.18s;
+  --dur-base:  0.28s;
+  --dur-slow:  0.45s;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 2px 10px rgba(0,0,0,0.3);
+  --shadow-md:  0 8px 28px  rgba(0,0,0,0.45);
+  --shadow-lg:  0 20px 50px rgba(0,0,0,0.6);
+  --shadow-red: 0 6px 24px  var(--red-glow);
+}
+
+/* ── CSS Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.5;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; cursor: none; }
+button { font-family: var(--font-body); cursor: none; border: none; }
+input, textarea, select { font-family: var(--font-body); }
+ul, ol { list-style: none; }
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar        { width: 3px; }
+::-webkit-scrollbar-track  { background: var(--bg); }
+::-webkit-scrollbar-thumb  { background: var(--bg-4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+/* ── Utility: Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── Utility: Animations ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin-cw {
+  to { transform: rotate(360deg); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+@keyframes scroll-line {
+  0%  { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100%{ transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 24px var(--red-glow); }
+  50%       { box-shadow: 0 0 70px rgba(237,21,63,.55); }
+}

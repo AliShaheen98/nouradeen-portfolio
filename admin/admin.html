@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouradeen CMS — Admin Panel</title>
+  
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════ -->
+  <aside class="sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo" aria-hidden="true">N</div>
+      <div>
+        <div class="sidebar__name">Nouradeen CMS</div>
+        <div class="sidebar__sub">Admin Panel v2.0</div>
+      </div>
+    </div>
+
+    <div class="sidebar__scroll">
+      <div class="sidebar__group-label">Overview</div>
+      <button class="sidebar__item is-active" data-panel="dashboard">
+        <span class="sidebar__icon">📊</span> Dashboard
+      </button>
+      <button class="sidebar__item" data-panel="analytics">
+        <span class="sidebar__icon">📈</span> Analytics
+      </button>
+
+      <div class="sidebar__group-label">Portfolio</div>
+      <button class="sidebar__item" data-panel="projects">
+        <span class="sidebar__icon">🎬</span> Projects
+        <span class="sidebar__badge" id="sb-proj-badge">4</span>
+      </button>
+      <button class="sidebar__item" data-panel="services">
+        <span class="sidebar__icon">⚙️</span> Services
+      </button>
+      <button class="sidebar__item" data-panel="partners">
+        <span class="sidebar__icon">🤝</span> Partners
+      </button>
+
+      <div class="sidebar__group-label">Content</div>
+      <button class="sidebar__item" data-panel="hero">
+        <span class="sidebar__icon">🏠</span> Hero Section
+      </button>
+      <button class="sidebar__item" data-panel="about">
+        <span class="sidebar__icon">👤</span> About
+      </button>
+      <button class="sidebar__item" data-panel="contact-info">
+        <span class="sidebar__icon">📍</span> Contact Info
+      </button>
+      <button class="sidebar__item" data-panel="media">
+        <span class="sidebar__icon">🖼️</span> Media Library
+      </button>
+
+      <div class="sidebar__group-label">Site</div>
+      <button class="sidebar__item" data-panel="theme">
+        <span class="sidebar__icon">🎨</span> Theme & Design
+      </button>
+      <button class="sidebar__item" data-panel="seo">
+        <span class="sidebar__icon">🔍</span> SEO Settings
+      </button>
+      <button class="sidebar__item" data-panel="messages">
+        <span class="sidebar__icon">💬</span> Messages
+        <span class="sidebar__badge">3</span>
+      </button>
+
+      <div class="sidebar__divider"></div>
+      <button class="sidebar__item" onclick="window.open('../index.html','_blank')">
+        <span class="sidebar__icon">🌐</span> View Website ↗
+      </button>
+    </div>
+
+    <div class="sidebar__bottom">
+      <div class="sidebar__user">
+        <div class="sidebar__user-avatar">N</div>
+        <div>
+          <div style="font-size:12px;font-weight:600">Nouradeen</div>
+          <div style="font-size:10px;color:var(--a-text-3)">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════
+       MAIN
+  ════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div>
+          <div class="topbar__title" id="topbar-title">Dashboard</div>
+          <div class="topbar__breadcrumb">
+            CMS <span>›</span> <span id="topbar-sub">Overview</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <div class="topbar__status">
+          <div class="status-dot" aria-hidden="true"></div>
+          Live
+        </div>
+        <button class="btn btn-outline"
+          onclick="AdminToast.show('Draft saved automatically','💾')">
+          Save Draft
+        </button>
+        <button class="btn btn-primary"
+          onclick="AdminToast.show('Changes published to live site!','🚀')">
+          🚀 Publish
+        </button>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <div class="content">
+
+      <!-- ════ DASHBOARD ════ -->
+      <div class="panel is-active" id="panel-dashboard">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Welcome back, Nouradeen 👋</div>
+            <div class="panel__sub">Here's what's happening with your portfolio today</div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn-outline"
+              onclick="PanelNav.show('projects');ProjectsPanel.openAdd()">
+              ＋ New Project
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__icon">🎬</div>
+            <div class="stat-card__label">Total Projects</div>
+            <div class="stat-card__value" id="dash-total">4</div>
+            <div class="stat-card__change">↑ 2 added this month</div>
+            <div class="mini-bars" id="mb-projects"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">👁️</div>
+            <div class="stat-card__label">Portfolio Views</div>
+            <div class="stat-card__value">2,847</div>
+            <div class="stat-card__change">↑ 18.2% this week</div>
+            <div class="mini-bars" id="mb-views"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">💬</div>
+            <div class="stat-card__label">New Messages</div>
+            <div class="stat-card__value">12</div>
+            <div class="stat-card__change stat-card__change--down">3 unread</div>
+            <div class="mini-bars" id="mb-msgs"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon">⭐</div>
+            <div class="stat-card__label">Featured Projects</div>
+            <div class="stat-card__value" id="dash-featured">2</div>
+            <div class="stat-card__change">Active on homepage</div>
+            <div class="mini-bars" id="mb-featured"></div>
+          </div>
+        </div>
+
+        <!-- Recent + Quick Actions -->
+        <div style="display:grid;grid-template-columns:1fr 280px;gap:20px">
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Recent Projects</div>
+              <button class="btn btn-outline"
+                onclick="PanelNav.show('projects')">View All →</button>
+            </div>
+            <table class="data-table" id="dash-recent">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Featured</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card__header"><div class="card__title">Quick Actions</div></div>
+              <div class="card__body" style="display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px"
+                  onclick="PanelNav.show('projects');ProjectsPanel.openAdd()">
+                  ＋ Add New Project
+                </button>
+                <button class="btn btn-outline" style="width:100%;justify-content:center;padding:10px"
+                  onclick="PanelNav.show('hero')">✏️ Edit Hero</button>
+                <button class="btn btn-outline" style="width:100%;justify-content:center;padding:10px"
+                  onclick="PanelNav.show('services')">⚙️ Services</button>
+                <button class="btn btn-outline" style="width:100%;justify-content:center;padding:10px"
+                  onclick="PanelNav.show('media')">🖼️ Media Library</button>
+                <button class="btn btn-outline" style="width:100%;justify-content:center;padding:10px"
+                  onclick="PanelNav.show('messages')">💬 Messages (3)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header"><div class="card__title">Site Status</div></div>
+              <div class="card__body" style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;font-size:12px">
+                  <span style="color:var(--a-text-2)">Last Published</span><span>Just now</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px">
+                  <span style="color:var(--a-text-2)">Projects Live</span>
+                  <span id="dash-live" style="color:var(--a-green)">3</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px">
+                  <span style="color:var(--a-text-2)">SEO Score</span>
+                  <span style="color:var(--a-amber)">86/100</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px">
+                  <span style="color:var(--a-text-2)">Load Speed</span>
+                  <span style="color:var(--a-green)">98ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ ANALYTICS ════ -->
+      <div class="panel" id="panel-analytics">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Analytics</div>
+            <div class="panel__sub">Traffic and engagement overview</div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card__label">Page Views</div><div class="stat-card__value">12,480</div><div class="stat-card__change">↑ 22% this month</div></div>
+          <div class="stat-card"><div class="stat-card__label">Unique Visitors</div><div class="stat-card__value">3,290</div><div class="stat-card__change">↑ 14% this month</div></div>
+          <div class="stat-card"><div class="stat-card__label">Avg. Session</div><div class="stat-card__value">3:42</div><div class="stat-card__change">↑ 8s longer</div></div>
+          <div class="stat-card"><div class="stat-card__label">Bounce Rate</div><div class="stat-card__value">34%</div><div class="stat-card__change">↓ 5% improved</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card__header"><div class="card__title">Weekly Traffic</div></div>
+            <div class="card__body">
+              <div class="analytics-chart" id="analytics-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div class="card__title">Top Projects (views)</div></div>
+            <div class="card__body">
+              <div id="top-projects-chart" style="display:flex;flex-direction:column;gap:12px;margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ PROJECTS ════ -->
+      <div class="panel" id="panel-projects">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Projects Manager</div>
+            <div class="panel__sub">Add, edit, and organize your portfolio projects</div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn-outline"
+              onclick="AdminToast.show('Drag-to-sort activated','↕️')">↕ Reorder</button>
+            <button class="btn btn-primary" onclick="ProjectsPanel.openAdd()">＋ Add Project</button>
+          </div>
+        </div>
+
+        <!-- Project Form -->
+        <div class="card" id="proj-form-card" style="display:none;margin-bottom:20px">
+          <div class="card__header">
+            <div class="card__title" id="pf-form-title">Add New Project</div>
+            <button class="btn btn-ghost" onclick="ProjectsPanel.closeForm()">✕ Cancel</button>
+          </div>
+          <div class="card__body">
+            <div class="proj-form-layout">
+              <div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Project Title *</label>
+                    <input type="text" class="form-input" id="pf-title" placeholder="e.g. Brand Motion Identity">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Year</label>
+                    <input type="text" class="form-input" id="pf-year" placeholder="2025">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Video URL (YouTube / Vimeo / Hosted)</label>
+                  <input type="text" class="form-input" id="pf-video" placeholder="https://youtube.com/watch?v=...">
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" id="pf-cat">
+                      <option>Motion Graphics</option>
+                      <option>Branding</option>
+                      <option>3D Design</option>
+                      <option>Visual Effects</option>
+                      <option>Social Media</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" id="pf-status">
+                      <option value="published">Published</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <input type="text" class="form-input" id="pf-tags" placeholder="motion, brand">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Thumbnail Color Theme</label>
+                  <div class="color-swatches" id="color-swatches">
+                    <div class="color-swatch is-active" data-color="warm"   style="background:linear-gradient(135deg,#ff6b6b,#ff8e53)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="purple" style="background:linear-gradient(135deg,#667eea,#764ba2)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="dark"   style="background:linear-gradient(135deg,#1a1a2e,#16213e)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="blue"   style="background:linear-gradient(135deg,#2193b0,#6dd5ed)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="gold"   style="background:linear-gradient(135deg,#f7971e,#ffd200)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="teal"   style="background:linear-gradient(135deg,#11998e,#38ef7d)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="pink"   style="background:linear-gradient(135deg,#f953c6,#b91d73)" onclick="ProjectsPanel.pickColor(this)"></div>
+                    <div class="color-swatch"           data-color="mint"   style="background:linear-gradient(135deg,#43e97b,#38f9d7)" onclick="ProjectsPanel.pickColor(this)"></div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div>
+                    <div class="form-row__label">Featured Project</div>
+                    <div class="form-row__sub">Show on homepage as highlighted</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="pf-featured">
+                    <div class="toggle__slider"></div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Preview column -->
+              <div>
+                <label class="form-label">Thumbnail Preview</label>
+                <div class="proj-preview" id="pf-preview" style="background:linear-gradient(135deg,#ff6b6b,#ff8e53)">
+                  <div class="proj-preview__overlay"></div>
+                  <span id="pf-emoji-preview" style="font-size:40px;position:relative;z-index:1">🌅</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Thumbnail Emoji</label>
+                  <input type="text" class="form-input" id="pf-emoji" value="🌅"
+                    oninput="ProjectsPanel.updatePreview()" placeholder="🎬">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Client Name (optional)</label>
+                  <input type="text" class="form-input" id="pf-client" placeholder="e.g. Acme Corp">
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;padding-top:16px;border-top:1px solid var(--a-border);margin-top:8px">
+              <button class="btn btn-primary" onclick="ProjectsPanel.save()">💾 Save Project</button>
+              <button class="btn btn-outline" onclick="ProjectsPanel.closeForm()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Table -->
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title">
+              All Projects <span style="color:var(--a-text-3);font-weight:400" id="proj-count">(4)</span>
+            </div>
+            <select class="form-select" style="width:auto;padding:6px 10px;font-size:12px"
+              onchange="ProjectsPanel.filterBy(this.value)">
+              <option value="">All Categories</option>
+              <option>Motion Graphics</option>
+              <option>Branding</option>
+              <option>3D Design</option>
+              <option>Visual Effects</option>
+              <option>Social Media</option>
+            </select>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:36px">#</th>
+                <th style="width:68px">Thumb</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>Featured</th>
+                <th>Status</th>
+                <th style="width:130px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ════ SERVICES ════ -->
+      <div class="panel" id="panel-services">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Services Manager</div>
+            <div class="panel__sub">Manage the services you offer to clients</div>
+          </div>
+          <button class="btn btn-primary" onclick="ServicesPanel.add()">＋ Add Service</button>
+        </div>
+        <div id="services-list"></div>
+      </div>
+
+      <!-- ════ PARTNERS ════ -->
+      <div class="panel" id="panel-partners">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Partners Manager</div>
+            <div class="panel__sub">Manage your client and partner logos</div>
+          </div>
+          <button class="btn btn-primary" onclick="PartnersPanel.add()">＋ Add Partner</button>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title">
+              All Partners <span style="color:var(--a-text-3)" id="partners-count">(9)</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <div id="partners-admin-grid"
+              style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ HERO EDITOR ════ -->
+      <div class="panel" id="panel-hero">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Hero Section Editor</div>
+            <div class="panel__sub">Real-time editing of your homepage hero</div>
+          </div>
+          <button class="btn btn-primary" onclick="HeroEditor.apply()">✓ Apply & Preview</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card__header"><div class="card__title">Live Preview</div></div>
+            <div class="card__body">
+              <div class="hero-preview">
+                <div class="hero-preview__bg"></div>
+                <div class="hero-preview__grid"></div>
+                <div class="hero-preview__content">
+                  <div class="hero-preview__badge">
+                    <span style="width:6px;height:6px;background:#22c55e;border-radius:50%;display:inline-block"></span>
+                    <span id="hlp-badge">Available for Projects</span>
+                  </div>
+                  <div class="hero-preview__title">
+                    Hey, I'm <span style="color:var(--a-red)" id="hlp-name">Nouradeen</span><br>
+                    <span style="font-size:.7em;opacity:.6" id="hlp-role">Motion Graphic Designer</span>
+                  </div>
+                  <div class="hero-preview__sub" id="hlp-bio">Crafting cinematic visual experiences...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div class="card__title">Edit Content</div></div>
+            <div class="card__body">
+              <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-input" id="h-name" value="Nouradeen"
+                  oninput="HeroEditor.livePreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Job Title</label>
+                <input type="text" class="form-input" id="h-role" value="Motion Graphic Designer"
+                  oninput="HeroEditor.livePreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bio / Subtitle</label>
+                <textarea class="form-input form-textarea" id="h-bio"
+                  oninput="HeroEditor.livePreview()">Crafting cinematic visual identities that blur the line between art and design.</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Badge Text</label>
+                <input type="text" class="form-input" id="h-badge"
+                  value="Available for Projects Worldwide" oninput="HeroEditor.livePreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Achievement / Grade</label>
+                <input type="text" class="form-input" id="h-grade" value="A+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">CTA Button Text</label>
+                <input type="text" class="form-input" id="h-cta" value="Get In Touch">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ ABOUT EDITOR ════ -->
+      <div class="panel" id="panel-about">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">About Section Editor</div>
+            <div class="panel__sub">Edit your about section content</div>
+          </div>
+          <button class="btn btn-primary" onclick="AboutEditor.apply()">✓ Apply Changes</button>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="card__title">About Content</div></div>
+          <div class="card__body">
+            <div class="form-group">
+              <label class="form-label">Highlighted Phrase (shown in red)</label>
+              <input type="text" class="form-input" id="a-highlight" value="expert brand builders">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea class="form-input form-textarea" id="a-desc">Grow brands through bold and strategic creative, focused on searching new ways to showcase user content on digital support and envisioning the future arts.</textarea>
+            </div>
+            <div class="form-grid-2" style="margin-top:16px">
+              <div class="form-group"><label class="form-label">Stat: Projects</label><input type="text" class="form-input" value="50+"></div>
+              <div class="form-group"><label class="form-label">Stat: Clients</label><input type="text" class="form-input" value="30+"></div>
+              <div class="form-group"><label class="form-label">Stat: Experience</label><input type="text" class="form-input" value="4+"></div>
+              <div class="form-group"><label class="form-label">Stat: Awards</label><input type="text" class="form-input" value="10+"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ CONTACT INFO ════ -->
+      <div class="panel" id="panel-contact-info">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Contact Information</div>
+            <div class="panel__sub">Update your contact details across the site</div>
+          </div>
+          <button class="btn btn-primary" onclick="ContactEditor.apply()">✓ Apply Changes</button>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="card__title">Contact Details</div></div>
+          <div class="card__body">
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="hello@nouradeen.com"></div>
+            <div class="form-group"><label class="form-label">Phone / WhatsApp</label><input type="text" class="form-input" value="+970 599 000 000"></div>
+            <div class="form-group"><label class="form-label">Location</label><input type="text" class="form-input" value="Palestine · Available Worldwide"></div>
+            <div class="form-grid-2">
+              <div class="form-group"><label class="form-label">Behance URL</label><input type="text" class="form-input" value="behance.net/nouradeen"></div>
+              <div class="form-group"><label class="form-label">LinkedIn URL</label><input type="text" class="form-input" value="linkedin.com/in/nouradeen"></div>
+              <div class="form-group"><label class="form-label">Instagram URL</label><input type="text" class="form-input" value="instagram.com/nouradeen"></div>
+              <div class="form-group"><label class="form-label">YouTube URL</label><input type="text" class="form-input" value="youtube.com/@nouradeen"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ MEDIA ════ -->
+      <div class="panel" id="panel-media">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Media Library</div>
+            <div class="panel__sub">Cloudinary-powered asset management</div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn-primary"
+              onclick="AdminToast.show('Connect Cloudinary to enable uploads','☁️')">
+              ☁️ Upload Files
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <div class="card__title">All Assets</div>
+            <input type="text" class="form-input"
+              style="width:220px;padding:6px 12px;font-size:12px" placeholder="🔍 Search assets...">
+          </div>
+          <div class="card__body">
+            <div class="media-grid" id="media-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ THEME ════ -->
+      <div class="panel" id="panel-theme">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Theme & Design</div>
+            <div class="panel__sub">Customize your site's visual style</div>
+          </div>
+          <button class="btn btn-primary"
+            onclick="AdminToast.show('Theme saved!','🎨')">Save Theme</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card__header"><div class="card__title">Color Presets</div></div>
+            <div class="card__body">
+              <div class="theme-presets">
+                <div class="theme-preset is-active" onclick="ThemePanel.applyColor('#E8243C',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#E8243C,#ff6b6b)"></div>
+                  <div class="theme-preset__name">Crimson Red</div>
+                </div>
+                <div class="theme-preset" onclick="ThemePanel.applyColor('#3b82f6',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"></div>
+                  <div class="theme-preset__name">Electric Blue</div>
+                </div>
+                <div class="theme-preset" onclick="ThemePanel.applyColor('#8b5cf6',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"></div>
+                  <div class="theme-preset__name">Violet</div>
+                </div>
+                <div class="theme-preset" onclick="ThemePanel.applyColor('#f59e0b',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"></div>
+                  <div class="theme-preset__name">Amber Gold</div>
+                </div>
+                <div class="theme-preset" onclick="ThemePanel.applyColor('#14b8a6',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#14b8a6,#2dd4bf)"></div>
+                  <div class="theme-preset__name">Teal</div>
+                </div>
+                <div class="theme-preset" onclick="ThemePanel.applyColor('#22c55e',this)">
+                  <div class="theme-preset__swatch" style="background:linear-gradient(135deg,#22c55e,#4ade80)"></div>
+                  <div class="theme-preset__name">Neon Green</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Custom Accent Color</label>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <input type="color" value="#E8243C" id="custom-color-pick"
+                    onchange="ThemePanel.applyColor(this.value,null)"
+                    style="width:44px;height:36px;border-radius:8px;border:1px solid var(--a-border-2);background:var(--a-dark-4);padding:2px;cursor:pointer">
+                  <input type="text" class="form-input" id="custom-color-hex" value="#E8243C"
+                    style="flex:1" oninput="ThemePanel.applyColor(this.value,null)">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div class="card__title">Typography & Options</div></div>
+            <div class="card__body">
+              <div class="form-group">
+                <label class="form-label">Display Font</label>
+                <select class="form-select" onchange="AdminToast.show('Font: '+this.value,'🔤')">
+                  <option>Outfit (Current)</option>
+                  <option>Bebas Neue</option>
+                  <option>Clash Display</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Body Font</label>
+                <select class="form-select" onchange="AdminToast.show('Body: '+this.value,'🔤')">
+                  <option>Inter (Current)</option>
+                  <option>DM Sans</option>
+                  <option>Plus Jakarta Sans</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div><div class="form-row__label">Background grid</div><div class="form-row__sub">Show geometric grid on hero</div></div>
+                <label class="toggle"><input type="checkbox" checked><div class="toggle__slider"></div></label>
+              </div>
+              <div class="form-row">
+                <div><div class="form-row__label">Custom cursor</div><div class="form-row__sub">Red dot + ring effect</div></div>
+                <label class="toggle"><input type="checkbox" checked><div class="toggle__slider"></div></label>
+              </div>
+              <div class="form-row">
+                <div><div class="form-row__label">Scroll reveal animations</div><div class="form-row__sub">Animate on scroll</div></div>
+                <label class="toggle"><input type="checkbox" checked><div class="toggle__slider"></div></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ SEO ════ -->
+      <div class="panel" id="panel-seo">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">SEO Settings</div>
+            <div class="panel__sub">Optimize your portfolio for search engines</div>
+          </div>
+          <button class="btn btn-primary" onclick="AdminToast.show('SEO saved!','🔍')">Save SEO</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card__header"><div class="card__title">Meta Information</div></div>
+            <div class="card__body">
+              <div class="form-group"><label class="form-label">Page Title</label><input type="text" class="form-input" value="Nouradeen — Motion Graphic Designer"></div>
+              <div class="form-group"><label class="form-label">Meta Description</label><textarea class="form-input form-textarea">Award-winning Motion Graphic Designer crafting cinematic visual experiences. Available for freelance projects worldwide.</textarea></div>
+              <div class="form-group"><label class="form-label">Keywords</label><input type="text" class="form-input" value="motion graphic designer, animation, branding, visual effects, freelance"></div>
+              <div class="form-group"><label class="form-label">Canonical URL</label><input type="text" class="form-input" value="https://nouradeen.com"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div class="card__title">Open Graph / Social</div></div>
+            <div class="card__body">
+              <div class="form-group"><label class="form-label">OG Title</label><input type="text" class="form-input" value="Nouradeen — Motion Graphic Designer"></div>
+              <div class="form-group"><label class="form-label">OG Description</label><textarea class="form-input" style="min-height:70px">Cinematic visual experiences crafted with precision and passion.</textarea></div>
+              <div class="form-group"><label class="form-label">OG Image URL (1200×630)</label><input type="text" class="form-input" placeholder="https://your-cdn.com/og-image.jpg"></div>
+              <div class="form-group"><label class="form-label">Twitter Card</label><select class="form-select"><option>summary_large_image</option><option>summary</option></select></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ MESSAGES ════ -->
+      <div class="panel" id="panel-messages">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Contact Messages</div>
+            <div class="panel__sub">Manage incoming contact form submissions</div>
+          </div>
+          <button class="btn btn-outline"
+            onclick="AdminToast.show('All marked as read','✓')">Mark All Read</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+          <div id="messages-list"></div>
+          <div class="card" id="msg-detail-panel">
+            <div class="card__header"><div class="card__title">Select a message</div></div>
+            <div class="card__body" id="msg-detail-body">
+              <div style="color:var(--a-text-3);font-size:13px;text-align:center;padding:40px 0">
+                Click a message to read it
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<div id="admin-toast" role="status" aria-live="polite"></div>
+
+<!-- Scripts: shared data first, then admin logic -->
+<script src="../assets/js/cms-data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
