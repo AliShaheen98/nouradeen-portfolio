@@ -1,7 +1,7 @@
 /**
- * site.js — Site Widget Renderer
- * Reads from window.CMS and builds every section's DOM.
- * No jQuery. No framework. Pure vanilla JS.
+ * site.js — Site Renderer
+ * يقرأ من CMSStore ويبني DOM الموقع.
+ * يستمع لتغييرات localStorage من الأدمن panel.
  */
 
 /* ── Cursor ── */
@@ -12,14 +12,11 @@ const Cursor = (() => {
   let mx = 0, my = 0, rx = 0, ry = 0;
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + 'px';
-    dot.style.top  = my + 'px';
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
   });
   (function tick() {
-    rx += (mx - rx) * 0.1;
-    ry += (my - ry) * 0.1;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
+    rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
     requestAnimationFrame(tick);
   })();
 })();
@@ -27,30 +24,22 @@ const Cursor = (() => {
 /* ── Scroll Reveal ── */
 const ScrollReveal = (() => {
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
-
-  return {
-    observe: () => document.querySelectorAll('.reveal').forEach(el => io.observe(el)),
-  };
+  return { observe: () => document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el)) };
 })();
 
 /* ── Toast ── */
 const Toast = (() => {
   const el = document.getElementById('toast');
-  let timer;
+  let t;
   return {
     show(msg, icon = '✅') {
       if (!el) return;
       el.innerHTML = `<span style="font-size:16px">${icon}</span><span>${msg}</span>`;
       el.classList.add('is-visible');
-      clearTimeout(timer);
-      timer = setTimeout(() => el.classList.remove('is-visible'), 3200);
+      clearTimeout(t);
+      t = setTimeout(() => el.classList.remove('is-visible'), 3200);
     },
   };
 })();
@@ -59,109 +48,76 @@ const Toast = (() => {
 const VideoModal = (() => {
   const modal = document.getElementById('video-modal');
   if (!modal) return { open: () => {} };
-
-  modal.addEventListener('click', e => {
-    if (e.target === modal) close();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') close();
-  });
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.getElementById('modal-close')?.addEventListener('click', close);
-
   function close() { modal.classList.remove('is-open'); }
-
   return {
     open(projectId) {
-      const p = CMS.projects.find(x => x.id === projectId);
+      const p = CMSStore.get().projects.find(x => x.id === projectId);
       if (!p) return;
-      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-title').textContent    = p.title;
       document.getElementById('modal-category').textContent = p.category;
-      document.getElementById('modal-year').textContent = p.year;
-      document.getElementById('modal-emoji').textContent = p.emoji;
-      document.getElementById('modal-url').textContent = p.video || 'Add a video URL via Admin Panel';
+      document.getElementById('modal-year').textContent     = p.year;
+      document.getElementById('modal-emoji').textContent    = p.emoji;
+      document.getElementById('modal-url').textContent      = p.video || 'Add a video URL via Admin Panel';
       modal.classList.add('is-open');
     },
   };
 })();
 
-/* ── Projects Widget ── */
-const ProjectsWidget = (() => {
-  let activeFilter = 'All';
-
-  function getFilters() {
-    const cats = [...new Set(CMS.projects.map(p => p.category))];
-    return ['All', ...cats];
-  }
-
-  function renderFilters() {
-    const el = document.getElementById('projects-filters');
-    if (!el) return;
-    el.innerHTML = getFilters()
-      .map(cat => `
-        <button
-          class="filter-btn ${cat === activeFilter ? 'is-active' : ''}"
-          data-filter="${cat}"
-        >${cat}</button>
-      `).join('');
-
-    el.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        renderFilters();
-        renderGrid();
-        ScrollReveal.observe();
-      });
+/* ── Hero Widget ── */
+const HeroWidget = (() => ({
+  render() {
+    const cms = CMSStore.get();
+    const h = cms.hero, s = cms.site;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('hero-badge', h.badge);
+    set('hero-name',  h.heading);
+    set('hero-role',  h.role);
+    set('hero-desc',  h.desc);
+    set('hero-grade', h.grade);
+    const bp = document.getElementById('hero-btn-primary');
+    const bs = document.getElementById('hero-btn-secondary');
+    if (bp) bp.textContent = h.ctaPrimary;
+    if (bs) bs.textContent = h.ctaSecondary;
+    const artEl = document.getElementById('hero-circle-art');
+    if (artEl) artEl.innerHTML = cms.svgAssets.circleArtLarge;
+    document.getElementById('hero-video-card')?.addEventListener('click', () => {
+      const first = cms.projects.find(p => p.status === 'published');
+      if (first) VideoModal.open(first.id);
     });
-  }
+  },
+}))();
 
-  function renderGrid() {
-    const el = document.getElementById('projects-grid');
-    if (!el) return;
-    const list = CMS.projects.filter(p =>
-      p.status === 'published' &&
-      (activeFilter === 'All' || p.category === activeFilter)
-    );
-    el.innerHTML = list.map(p => `
-      <div class="project-card reveal" data-id="${p.id}">
-        ${p.featured ? '<div class="project-card__featured-tag">★ Featured</div>' : ''}
-        <div class="project-card__thumb">
-          <div class="project-card__bg" style="background:${CMS.gradients[p.color] || CMS.gradients.warm}">
-            ${p.emoji}
-          </div>
-          <div class="project-card__overlay"></div>
-          <div class="project-card__play">&#9654;</div>
-        </div>
-        <div class="project-card__info">
-          <div class="project-card__cats">
-            <span class="project-card__cat">${p.category}</span>
-          </div>
-          <div class="project-card__title">${p.title}</div>
-          <div class="project-card__year">${p.year}</div>
-        </div>
-      </div>
-    `).join('');
-
-    el.querySelectorAll('.project-card').forEach(card => {
-      card.addEventListener('click', () => {
-        VideoModal.open(parseInt(card.dataset.id));
-      });
-    });
-  }
-
-  return {
-    init() {
-      renderFilters();
-      renderGrid();
-    },
-  };
-})();
+/* ── About Widget ── */
+const AboutWidget = (() => ({
+  render() {
+    const cms = CMSStore.get();
+    const a = cms.about;
+    const titleEl = document.getElementById('about-title');
+    if (titleEl) titleEl.innerHTML = `We're <span class="section-title--accent">${a.highlight}</span>, crafting innovative solutions`;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('about-desc', a.desc);
+    const statsEl = document.getElementById('about-stats');
+    if (statsEl) {
+      statsEl.innerHTML = a.stats.map(st => `
+        <div class="about__stat">
+          <div class="about__stat-number">${st.number}</div>
+          <div class="about__stat-label">${st.label}</div>
+        </div>`).join('');
+    }
+    const artEl = document.getElementById('about-circle-art');
+    if (artEl) artEl.innerHTML = cms.svgAssets.circleArtSmall;
+  },
+}))();
 
 /* ── Services Widget ── */
 const ServicesWidget = (() => ({
-  init() {
+  render() {
     const el = document.getElementById('services-grid');
     if (!el) return;
-    const active = CMS.services.filter(s => s.active);
+    const active = CMSStore.get().services.filter(s => s.active);
     el.innerHTML = active.map(s => `
       <div class="service-card reveal">
         <div class="service-card__icon">${s.iconSvg}</div>
@@ -172,89 +128,73 @@ const ServicesWidget = (() => ({
           <span class="service-card__cta">${s.cta}</span>
           <div class="service-card__arrow">&#8594;</div>
         </div>
-      </div>
-    `).join('');
+      </div>`).join('');
   },
 }))();
+
+/* ── Projects Widget ── */
+const ProjectsWidget = (() => {
+  let activeFilter = 'All';
+  function renderFilters() {
+    const el = document.getElementById('projects-filters');
+    if (!el) return;
+    const cats = ['All', ...new Set(CMSStore.get().projects.map(p => p.category))];
+    el.innerHTML = cats.map(cat => `
+      <button class="filter-btn ${cat === activeFilter ? 'is-active' : ''}" data-filter="${cat}">${cat}</button>`).join('');
+    el.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => { activeFilter = btn.dataset.filter; renderFilters(); renderGrid(); ScrollReveal.observe(); });
+    });
+  }
+  function renderGrid() {
+    const el = document.getElementById('projects-grid');
+    if (!el) return;
+    const cms  = CMSStore.get();
+    const list = cms.projects.filter(p => p.status === 'published' && (activeFilter === 'All' || p.category === activeFilter));
+    el.innerHTML = list.map(p => `
+      <div class="project-card reveal" data-id="${p.id}">
+        ${p.featured ? '<div class="project-card__featured-tag">★ Featured</div>' : ''}
+        <div class="project-card__thumb">
+          <div class="project-card__bg" style="background:${cms.gradients[p.color] || cms.gradients.warm}">${p.emoji}</div>
+          <div class="project-card__overlay"></div>
+          <div class="project-card__play">&#9654;</div>
+        </div>
+        <div class="project-card__info">
+          <div class="project-card__cats"><span class="project-card__cat">${p.category}</span></div>
+          <div class="project-card__title">${p.title}</div>
+          <div class="project-card__year">${p.year}</div>
+        </div>
+      </div>`).join('');
+    el.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => VideoModal.open(parseInt(card.dataset.id)));
+    });
+  }
+  return { init() { renderFilters(); renderGrid(); } };
+})();
 
 /* ── Partners Widget ── */
 const PartnersWidget = (() => ({
-  init() {
+  render() {
     const el = document.getElementById('partners-grid');
     if (!el) return;
-    el.innerHTML = CMS.partners.map(name => `
+    const cms = CMSStore.get();
+    el.innerHTML = cms.partners.map(name => `
       <div class="partner-card reveal">
-        ${CMS.svgAssets.logoMini}
+        ${cms.svgAssets.logoMini}
         <span class="partner-card__name">${name}</span>
-      </div>
-    `).join('');
+      </div>`).join('');
   },
 }))();
 
-/* ── Hero Widget ── */
-const HeroWidget = (() => ({
-  init() {
-    const h = CMS.hero;
-    const s = CMS.site;
-    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    set('hero-badge',   h.badge);
-    set('hero-name',    h.heading);
-    set('hero-role',    h.role);
-    set('hero-desc',    h.desc);
-    set('hero-grade',   h.grade);
-    // Buttons
-    const btnPrimary   = document.getElementById('hero-btn-primary');
-    const btnSecondary = document.getElementById('hero-btn-secondary');
-    if (btnPrimary)   btnPrimary.textContent   = h.ctaPrimary;
-    if (btnSecondary) btnSecondary.textContent = h.ctaSecondary;
-    // Circle SVG art
-    const artEl = document.getElementById('hero-circle-art');
-    if (artEl) artEl.innerHTML = CMS.svgAssets.circleArtLarge;
-    // Video card click
-    document.getElementById('hero-video-card')?.addEventListener('click', () => {
-      const first = CMS.projects.find(p => p.status === 'published');
-      if (first) VideoModal.open(first.id);
-    });
-  },
-}))();
-
-/* ── About Widget ── */
-const AboutWidget = (() => ({
-  init() {
-    const a = CMS.about;
-    // Highlight in title
-    const titleEl = document.getElementById('about-title');
-    if (titleEl) {
-      titleEl.innerHTML = `We're <span class="section-title--accent" id="about-highlight">${a.highlight}</span>, crafting innovative solutions`;
-    }
-    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    set('about-desc', a.desc);
-    // Stats
-    const statsEl = document.getElementById('about-stats');
-    if (statsEl) {
-      statsEl.innerHTML = a.stats.map(st => `
-        <div class="about__stat">
-          <div class="about__stat-number">${st.number}</div>
-          <div class="about__stat-label">${st.label}</div>
-        </div>
-      `).join('');
-    }
-    // Circle art
-    const artEl = document.getElementById('about-circle-art');
-    if (artEl) artEl.innerHTML = CMS.svgAssets.circleArtSmall;
-  },
-}))();
-
-/* ── Navbar & Footer Logos ── */
+/* ── Logo & Footer ── */
 const LogoWidget = (() => ({
-  init() {
+  render() {
+    const cms = CMSStore.get();
     const nav    = document.getElementById('logo-nav');
     const footer = document.getElementById('logo-footer');
-    if (nav)    nav.innerHTML    = CMS.svgAssets.logoFull;
-    if (footer) footer.innerHTML = CMS.svgAssets.logoMedium;
-    // Footer info
-    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    const s = CMS.site;
+    if (nav)    nav.innerHTML    = cms.svgAssets.logoFull;
+    if (footer) footer.innerHTML = cms.svgAssets.logoMedium;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const s = cms.site;
     set('footer-email',     s.email);
     set('footer-phone',     s.phone);
     set('footer-location',  s.location);
@@ -276,14 +216,25 @@ const ContactForm = (() => ({
   },
 }))();
 
-/* ── Bootstrap ── */
-document.addEventListener('DOMContentLoaded', () => {
-  LogoWidget.init();
-  HeroWidget.init();
-  AboutWidget.init();
-  ServicesWidget.init();
+/* ── Full render ── */
+function renderAll() {
+  LogoWidget.render();
+  HeroWidget.render();
+  AboutWidget.render();
+  ServicesWidget.render();
   ProjectsWidget.init();
-  PartnersWidget.init();
+  PartnersWidget.render();
   ContactForm.init();
   ScrollReveal.observe();
+}
+
+/* ── Bootstrap ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+
+  /* استمع للتغييرات القادمة من الأدمن (نفس المتصفح، تاب مختلف) */
+  CMSStore.onChange(() => {
+    renderAll();
+    Toast.show('Site content updated from Admin!', '🔄');
+  });
 });
